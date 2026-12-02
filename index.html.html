@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CT Treino — Encontre seu próximo treino</title>
+<style>
+:root{--ink:#101014;--muted:#73737d;--paper:#f3f3f5;--white:#fff;--lime:#e32636;--blue:#aeb2bb;--line:#dedfe3;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+header{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-weight:950;letter-spacing:-1.5px;font-size:23px}.logo span{color:#c51f2e}.logo i{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e32636;font-style:normal;margin-right:7px}
+nav{display:flex;gap:28px;font-size:14px;font-weight:650;color:#465365}nav a:hover{color:#c51f2e}
+.nav-cta,.primary{border:0;background:#111115;color:#fff;padding:13px 19px;border-radius:999px;font-weight:750}.nav-cta:hover,.primary:hover{background:#e32636}
+.hero{padding:74px max(5vw,22px) 60px;background:#111115;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid #ffffff20;border-radius:50%;right:4%;top:-210px;box-shadow:0 0 0 48px #ffffff08,0 0 0 100px #ffffff06}
+.hero-inner{max-width:1160px;margin:auto;position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{color:#e32636;font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,74px);line-height:.99;letter-spacing:-4px;margin:18px 0}.hero p{color:#c2cbd5;max-width:520px;line-height:1.7;font-size:17px}
+.hero-art{min-height:300px;border-radius:30px;background:linear-gradient(145deg,#e32636,#8e101d);color:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;transform:rotate(2deg);box-shadow:0 25px 60px #0003}
+.hero-art .ball{font-size:130px;filter:drop-shadow(0 15px 10px #34451d35)}.art-tag{position:absolute;background:#fff;padding:12px 16px;border-radius:14px;font-weight:850;box-shadow:0 8px 25px #0002}.tag-one{top:24px;left:20px;transform:rotate(-7deg)}.tag-two{bottom:24px;right:18px;transform:rotate(5deg)}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}.hero .primary{background:#e32636;color:#fff}.secondary{border:1px solid #ffffff70;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700}
+.stats{display:flex;gap:30px;margin-top:34px}.stat strong{display:block;font-size:22px}.stat small{color:#aeb9c6}
+main{max-width:1160px;margin:auto;padding:60px max(5vw,22px)}section{scroll-margin-top:95px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:25px}.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.8px;margin:8px 0}.section-head p{color:var(--muted);margin:0;line-height:1.6}.kicker{font-size:11px;letter-spacing:1.8px;font-weight:900;color:#c51f2e;text-transform:uppercase}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.filter{border:1px solid var(--line);background:#fff;color:#555761;padding:10px 15px;border-radius:999px;font-weight:700;font-size:13px}.filter.active,.filter:hover{background:#111115;border-color:#111115;color:#fff}
+.sports{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.sport{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.2s;position:relative;overflow:hidden}.sport:hover{transform:translateY(-4px);box-shadow:0 15px 35px #15243a12}.sport.selected{outline:2px solid #e32636;border-color:#e32636}
+.sport-top{display:flex;justify-content:space-between;align-items:center}.sport-icon{width:55px;height:55px;border-radius:17px;background:#ececef;display:grid;place-items:center;font-size:29px}.sport small{color:var(--muted)}.sport h3{font-size:21px;margin:18px 0 7px}.sport p{color:var(--muted);font-size:14px;line-height:1.55;min-height:43px;margin:0 0 18px}.sport-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d5d6da;padding-top:15px;font-size:13px}.sport-bottom strong{font-size:15px}.choose{border:0;background:#e32636;color:#fff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:850}
+.booking{margin-top:70px;background:#e7e8eb;border-radius:30px;padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}.booking h2{font-size:36px;letter-spacing:-1.5px;margin:9px 0 12px}.booking-intro p{color:#59677b;line-height:1.7}.step{display:flex;gap:12px;align-items:center;margin-top:25px;font-size:13px;font-weight:750}.step b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#e32636;color:white}
+form{background:#fff;padding:25px;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#445064}.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#e32636;box-shadow:0 0 0 3px #2448d81a}.form-note{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.5;margin:0}.form-submit{grid-column:1/-1;width:100%;padding:15px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:80px 0}.about-panel{background:#e32636;border-radius:28px;padding:32px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}.about-panel .big{font-size:70px;font-weight:950;letter-spacing:-6px}.about h2{font-size:36px;letter-spacing:-1.5px;margin:8px 0 14px}.about p{color:var(--muted);line-height:1.75}.benefits{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.benefit{background:#fff;border:1px solid var(--line);padding:16px;border-radius:16px;font-size:13px;font-weight:750}.benefit span{display:block;font-size:20px;margin-bottom:8px}
+.contact{background:#111115;color:#fff;border-radius:28px;padding:34px;display:flex;justify-content:space-between;gap:25px;align-items:center}.contact p{color:#b7c2ce;line-height:1.6}.contact .primary{background:#e32636;color:#fff}
+footer{padding:28px max(5vw,22px);display:flex;justify-content:space-between;gap:15px;max-width:1160px;margin:auto;color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#111115;color:#fff;padding:15px 20px;border-radius:14px;box-shadow:0 12px 30px #0003;opacity:0;pointer-events:none;transition:.25s;z-index:10;max-width:90%;font-size:14px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){nav{gap:13px}nav a:not(:last-child){display:none}.hero-inner,.booking,.about{grid-template-columns:1fr}.hero-art{min-height:220px}.sports{grid-template-columns:repeat(2,1fr)}.booking{padding:23px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:520px){header{height:66px}.nav-cta{padding:10px 13px;font-size:12px}.hero{padding-top:55px}.hero-art .ball{font-size:95px}.sports{grid-template-columns:1fr}.stats{gap:17px}.stat strong{font-size:18px}form{grid-template-columns:1fr;padding:18px}.field.full,.form-note,.form-submit{grid-column:1}.contact{align-items:start;flex-direction:column}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio"><i>✦</i>CT<span>TREINO</span></a>
+  <nav aria-label="Navegação principal"><a href="#esportes">Esportes</a><a href="#agendar">Agendar</a><a href="#sobre">Como funciona</a><a href="#contato">Contato</a></nav>
+  <a class="nav-cta" href="#agendar">Agendar treino ↗</a>
+</header>
+<section class="hero" id="inicio">
+ <div class="hero-inner">
+  <div><div class="eyebrow">Seu próximo treino começa aqui</div><h1>Escolha seu esporte.<br><span style="color:#e32636">Comece a treinar.</span></h1>
+   <p>Encontre modalidades, conheça os horários disponíveis e solicite seu treino em um centro de treinamento perto de você.</p>
+   <div class="hero-actions"><a class="primary" href="#esportes">Encontrar meu treino ↗</a><a class="secondary" href="#como-funciona">Como funciona</a></div>
+   <div class="stats"><div class="stat"><strong>06</strong><small>modalidades</small></div><div class="stat"><strong>01</strong><small>lugar para começar</small></div><div class="stat"><strong>100%</strong><small>foco no esporte</small></div></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Ilustração de uma bola esportiva"><span class="art-tag tag-one">Vamos treinar?</span><span class="ball">🏐</span><span class="art-tag tag-two">Seu ritmo. Seu esporte.</span></div>
+ </div>
+</section>
+<main>
+ <section id="esportes">
+  <div class="section-head"><div><div class="kicker">01 / Escolha sua modalidade</div><h2>Qual é o seu jogo?</h2><p>Selecione um esporte para ver as opções de treino.</p></div><span class="kicker">Treinos para todos os níveis</span></div>
+  <div class="filters" aria-label="Filtrar esportes"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Quadra">Quadra</button><button class="filter" data-filter="Campo">Campo</button><button class="filter" data-filter="Individual">Individual</button></div>
+  <div class="sports" id="sports">
+   <article class="sport" data-name="Vôlei" data-category="Quadra"><div class="sport-top"><div class="sport-icon" role="img" aria-label="Bola de vôlei">🏐</div><small>QUADRA</small></div><h3>Vôlei</h3><p>Treinos de fundamento, recepção, saque e jogo coletivo.</p><div class="sport-bottom"><strong>A partir de R$ 35</strong><button class="choose" type="button">Escolher →</button></div></article>
+   <article class="sport" data-name="Basquete" data-category="Quadra"><div class="sport-top"><div class="sport-icon" role="img" aria-label="Bola de basquete">🏀</div><small>QUADRA</small></div><h3>Basquete</h3><p>Desenvolva drible, arremesso, passe e trabalho em equipe.</p><div class="sport-bottom"><strong>A partir de R$ 30</strong><button class="choose" type="button">Escolher →</button></div></article>
+   <article class="sport" data-name="Futsal" data-category="Quadra"><div class="sport-top"><div class="sport-icon" role="img" aria-label="Bola de futebol">⚽</div><small>QUADRA</small></div><h3>Futsal</h3><p>Velocidade, domínio de bola, finalização e tática.</p><div class="sport-bottom"><strong>A partir de R$ 30</strong><button class="choose" type="button">Escolher →</button></div></article>
+   <article class="sport" data-name="Futebol" data-category="Campo"><div class="sport-top"><div class="sport-icon" role="img" aria-label="Bola de futebol">⚽</div><small>CAMPO</small></div><h3>Futebol</h3><p>Treino técnico e coletivo para evoluir dentro de campo.</p><div class="sport-bottom"><strong>A partir de R$ 40</strong><button class="choose" type="button">Escolher →</button></div></article>
+   <article class="sport" data-name="Tênis" data-category="Individual"><div class="sport-top"><div class="sport-icon" role="img" aria-label="Raquete e bola de tênis">🎾</div><small>INDIVIDUAL</small></div><h3>Tênis</h3><p>Coordenação, controle, movimentação e precisão.</p><div class="sport-bottom"><strong>A partir de R$ 45</strong><button class="choose" type="button">Escolher →</button></div></article>
+   <article class="sport" data-name="Natação" data-category="Individual"><div class="sport-top"><div class="sport-icon" role="img" aria-label="Nadador">🏊</div><small>INDIVIDUAL</small></div><h3>Natação</h3><p>Pratique técnicas de nado e desenvolva sua resistência.</p><div class="sport-bottom"><strong>A partir de R$ 40</strong><button class="choose" type="button">Escolher →</button></div></article>
+  </div>
+ </section>
+ <section class="booking" id="agendar">
+  <div class="booking-intro"><div class="kicker">02 / Reserve seu horário</div><h2>Seu treino, do seu jeito.</h2><p>Escolha a modalidade, o centro de treinamento e o melhor horário para você. Depois, envie a solicitação.</p>
+   <div class="step"><b>1</b> Escolha o esporte</div><div class="step"><b>2</b> Defina dia e horário</div><div class="step"><b>3</b> Envie sua solicitação</div>
+  </div>
+  <form id="bookingForm">
+   <div class="field full"><label for="sportSelect">Esporte</label><select id="sportSelect" required><option value="">Selecione uma modalidade</option><option>Vôlei</option><option>Basquete</option><option>Futsal</option><option>Futebol</option><option>Tênis</option><option>Natação</option></select></div>
+   <div class="field full"><label for="ctSelect">Centro de treinamento</label><select id="ctSelect" required><option value="">Escolha um CT</option><option>CT Arena — Unidade Centro (exemplo)</option><option>CT Movimento — Unidade Norte (exemplo)</option><option>CT Evolução — Unidade Sul (exemplo)</option></select></div>
+   <div class="field"><label for="date">Data desejada</label><input type="date" id="date" required></div>
+   <div class="field"><label for="time">Horário</label><select id="time" required><option value="">Selecione</option><option>08:00</option><option>09:30</option><option>14:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></div>
+   <div class="field"><label for="level">Nível</label><select id="level" required><option value="">Selecione</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
+   <div class="field"><label for="name">Seu primeiro nome</label><input id="name" type="text" placeholder="Como podemos te chamar?" maxlength="40" required></div>
+   <p class="form-note">Os CTs, preços e horários são fictícios, apenas para demonstração escolar. Este protótipo não confirma uma reserva real nem envia seus dados.</p>
+   <button class="primary form-submit" type="submit">Solicitar agendamento ↗</button>
+  </form>
+ </section>
+ <section class="about" id="sobre">
+  <div class="about-panel"><div class="kicker" style="color:#fff">CT TREINO / NOSSA IDEIA</div><div class="big">VIVA<br>SEU<br>ESPORTE.</div><strong>Menos procura. Mais movimento.</strong></div>
+  <div><div class="kicker">03 / Como funciona</div><h2>Um caminho simples até a quadra.</h2><p>O CT Treino é uma plataforma demonstrativa criada para facilitar a busca por treinos. Em vez de procurar informações em vários lugares, o visitante escolhe uma modalidade, compara opções de CT e envia uma solicitação de horário.</p><div class="benefits"><div class="benefit"><span>🔎</span>Encontre sua modalidade</div><div class="benefit"><span>📅</span>Escolha um horário</div><div class="benefit"><span>📍</span>Veja opções de CT</div><div class="benefit"><span>🤝</span>Peça seu agendamento</div></div></div>
+ </section>
+ <section class="contact" id="contato"><div><div class="kicker" style="color:#e32636">04 / Fale com a gente</div><h2>Ficou com alguma dúvida?</h2><p>Entre em contato para saber mais sobre as modalidades e os centros de treinamento.</p></div><a class="primary" href="mailto:contato@cttreino.exemplo?subject=Dúvida%20sobre%20o%20CT%20Treino">Enviar e-mail ↗</a></section>
+</main>
+<footer><a class="logo" href="#inicio"><i>✦</i>CT<span>TREINO</span></a><span>Projeto escolar demonstrativo · 2026</span><span>Feito para quem ama praticar esportes.</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast=document.getElementById('toast');
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3600)}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.sport').forEach(card=>{card.hidden=btn.dataset.filter!=='Todos'&&card.dataset.category!==btn.dataset.filter})}));
+document.querySelectorAll('.sport').forEach(card=>{card.querySelector('.choose').addEventListener('click',()=>{document.querySelectorAll('.sport').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');document.getElementById('sportSelect').value=card.dataset.name;document.getElementById('agendar').scrollIntoView({behavior:'smooth'});notify(card.dataset.name+' selecionado! Complete os dados para solicitar o treino.')})});
+const dateInput=document.getElementById('date');const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split('T')[0];
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const sport=document.getElementById('sportSelect').value,ct=document.getElementById('ctSelect').value,date=document.getElementById('date').value,time=document.getElementById('time').value,name=document.getElementById('name').value.trim();if(!e.target.reportValidity())return;const [y,m,d]=date.split('-');notify(`Solicitação demonstrativa, ${name}: ${sport} no ${ct}, dia ${d}/${m}/${y} às ${time}. Nenhuma reserva real foi feita.`);e.target.reset();document.querySelectorAll('.sport').forEach(c=>c.classList.remove('selected'))});
+</script>
+</body>
+</html>
